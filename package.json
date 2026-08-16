@@ -1,0 +1,8 @@
+{
+  "name": "health-tracking-app",
+  "private": true,
+  "scripts": {
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend"
+  }
+}

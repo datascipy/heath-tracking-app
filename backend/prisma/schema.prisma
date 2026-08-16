@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+model Habit {
+  id          String     @id @default(uuid())
+  userId      String     @default("default_user") // Hardcoded for demo/MVP
+  name        String
+  category    String     
+  targetValue Int        @default(1)
+  unit        String    
+  logs        HabitLog[]
+  createdAt   DateTime   @default(now())
+
+  @@index([userId])
+}
+
+model HabitLog {
+  id        String   @id @default(uuid())
+  habitId   String
+  habit     Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
+  date      String   // Format: "YYYY-MM-DD" strictly to avoid timezone drift
+  value     Int      @default(1)
+  completed Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@unique([habitId, date]) // Enforces at DB-level: one entry per habit per day
+  @@index([habitId, date])
+}
